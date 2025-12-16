@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_abwm_task_user,abwm.task.user,model_abwm_task,group_abwm_user,1,1,1,1
+access_abwm_task_manager,abwm.task.manager,model_abwm_task,group_abwm_manager,1,1,1,1
+access_abwm_rule_manager,abwm.rule.manager,model_abwm_rule,group_abwm_manager,1,1,1,1
+access_abwm_action_manager,abwm.action.manager,model_abwm_action,group_abwm_manager,1,1,1,1
+access_abwm_log_manager,abwm.log.manager,model_abwm_log,group_abwm_manager,1,1,1,1
+access_abwm_rule_user_read,abwm.rule.read,model_abwm_rule,group_abwm_user,1,0,0,0

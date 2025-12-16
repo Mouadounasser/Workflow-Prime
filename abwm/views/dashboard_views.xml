@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_abwm_task_graph" model="ir.ui.view">
+        <field name="name">abwm.task.graph</field>
+        <field name="model">abwm.task</field>
+        <field name="arch" type="xml">
+            <graph string="Tasks by Status" type="pie">
+                <field name="status"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_abwm_task_pivot" model="ir.ui.view">
+        <field name="name">abwm.task.pivot</field>
+        <field name="model">abwm.task</field>
+        <field name="arch" type="xml">
+            <pivot string="Tasks Analysis">
+                <field name="user_id" type="row"/>
+                <field name="status" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_abwm_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">abwm.task</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+</odoo>

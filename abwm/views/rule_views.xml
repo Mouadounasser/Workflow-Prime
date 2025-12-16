@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_abwm_rule_form" model="ir.ui.view">
+        <field name="name">abwm.rule.form</field>
+        <field name="model">abwm.rule</field>
+        <field name="arch" type="xml">
+            <form string="Automation Rule">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Rule Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id"/>
+                            <field name="trigger_type"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Conditions">
+                        <field name="filter_domain" widget="domain" options="{'model': 'abwm.task'}" /> 
+                        <!-- Note: options={'model': 'model_name'} usually needs dynamic handling if model_id changes. 
+                             For standalone simplified version, we restricted model to abwm.task in Py. 
+                             Ideally this should be options="{'model_field': 'model_id'}" if supported or handled by onchange. 
+                             For Odoo 18, widget="domain" with model field dependency is standard. -->
+                    </group>
+                    <notebook>
+                        <page string="Actions">
+                            <field name="action_ids">
+                                <list editable="bottom">
+                                    <field name="action_type"/>
+                                    <field name="notification_message" invisible="action_type != 'notification'"/>
+                                    <field name="activity_summary" invisible="action_type != 'create_activity'"/>
+                                    <field name="update_field_id" invisible="action_type != 'update'"/>
+                                    <field name="update_value" invisible="action_type != 'update'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_abwm_rule_tree" model="ir.ui.view">
+        <field name="name">abwm.rule.tree</field>
+        <field name="model">abwm.rule</field>
+        <field name="arch" type="xml">
+            <list string="Automation Rules">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="trigger_type"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_abwm_rule" model="ir.actions.act_window">
+        <field name="name">Automation Rules</field>
+        <field name="res_model">abwm.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
