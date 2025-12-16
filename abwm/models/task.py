@@ -1,6 +1,5 @@
 from odoo import models, fields, api
 
-
 class ABWMTask(models.Model):
     _name = 'abwm.task'
     _description = 'Business Task / Request'
@@ -14,7 +13,7 @@ class ABWMTask(models.Model):
         ('done', 'Done'),
         ('cancel', 'Cancelled')
     ], string='Status', default='draft', tracking=True, group_expand='_expand_groups')
-
+    
     priority = fields.Selection([
         ('0', 'Low'),
         ('1', 'Medium'),
@@ -24,14 +23,13 @@ class ABWMTask(models.Model):
 
     user_id = fields.Many2one('res.users', string='Assigned to', default=lambda self: self.env.user, tracking=True)
     date_deadline = fields.Date(string='Deadline', tracking=True)
-
-    tag_ids = fields.Many2many('res.partner.category',
-                               string='Tags')  # Reusing existing implementation or create new if needed. Let's create simple char tags or reuse. Reusing partner tags is weird. Let's make it simple or use a new tag model?
+    
+    tag_ids = fields.Many2many('res.partner.category', string='Tags') # Reusing existing implementation or create new if needed. Let's create simple char tags or reuse. Reusing partner tags is weird. Let's make it simple or use a new tag model? 
     # To keep it standalone and simple, standard tags logic:
     # Actually, let's just use a simple Char for now or no tags, prompt mentioned "custom fields" generally.
     # Prompt: "custom tasks... description, due dates, attachments".
     # Attachments are handled by mail.thread.
-
+    
     active = fields.Boolean(default=True)
 
     @api.model
